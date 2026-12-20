@@ -55,6 +55,6 @@ Saya juga mengembangkan fitur analitik `findStrongest()` untuk mencari karakter 
 
 ## 6. Link Google Docs — Bagian D TP5
 
-Dokumentasi analisis Bagian D TP5:
+**Google Docs Bagian D TP5:**
 
-**Google Docs:** https://docs.google.com/document/d/1-k-7-nAIzhpG5JW5TEwGooEHd7kvjymp7viPu1fDLWo/edit?usp=sharing
+[JavaVisual_TP05_253303621208_Purnama_Sari](https://docs.google.com/document/d/1-k-7-nAIzhpG5JW5TEwGooEHd7kvjymp7viPu1fDLWo/edit?usp=sharing)
