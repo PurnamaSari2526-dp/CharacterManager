@@ -175,12 +175,8 @@ docs(tp10): add screenshots and documentation
 
 ## Google Docs — Bagian D
 
-Dokumentasi analisis dan penjelasan TP10 dikerjakan secara terpisah melalui Google Docs.
-
-**Nama dokumen:** `JavaVisual_TP10_253303621208_Purnama_Sari`
-
-**Link Google Docs:** https://docs.google.com/document/d/1lELX_TyVMJQPOLAljyEHfkCS5N5zZFKsVN5dJ79yUGo/edit?usp=sharing
-
+**Dokumen Analisis TP10:**  
+[JavaVisual_TP10_253303621208_Purnama_Sari](https://docs.google.com/document/d/1lELX_TyVMJQPOLAljyEHfkCS5N5zZFKsVN5dJ79yUGo/edit?usp=sharing)
 ## Pengumpulan
 
 Pengumpulan tugas dilakukan melalui Moodle dengan mengirimkan **satu link repository GitHub** yang berisi kode program dan dokumentasi TP10.
