@@ -4,7 +4,6 @@ import java.util.Locale;
 
 public class Character {
 
-    // Atribut
     private String name;
     private CharacterType type;
     private int level;
@@ -14,23 +13,22 @@ public class Character {
 
     // Constructor pertama
     public Character(String name, CharacterType type) {
-        this.name = name;
-        this.type = type;
+        setName(name);
+        setType(type);
         this.level = 1;
         this.mana = 0;
-
         calculateStats();
     }
 
     // Constructor kedua
     public Character(String name, CharacterType type, int level, int mana) {
-        this.name = name;
-        this.type = type;
+        setName(name);
+        setType(type);
         setLevel(level);
         setMana(mana);
     }
 
-    // Menghitung status berdasarkan level
+    // Menghitung statistik karakter
     private void calculateStats() {
         this.hitPoints = this.level * 100;
         this.attack = this.level * 10;
@@ -42,7 +40,13 @@ public class Character {
     }
 
     public void setName(String name) {
-        this.name = name;
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Nama karakter tidak boleh kosong!"
+            );
+        }
+
+        this.name = name.trim();
     }
 
     // Getter dan Setter Type
@@ -51,6 +55,12 @@ public class Character {
     }
 
     public void setType(CharacterType type) {
+        if (type == null) {
+            throw new IllegalArgumentException(
+                    "Jenis karakter tidak boleh kosong!"
+            );
+        }
+
         this.type = type;
     }
 
@@ -60,9 +70,16 @@ public class Character {
     }
 
     public void setLevel(int level) {
-        if (level < 1) {
+
+        if (level < 1 || level > 99) {
             throw new IllegalArgumentException(
-                "Level minimal 1"
+                    "Level harus berada antara 1 sampai 99!"
+            );
+        }
+
+        if (type == CharacterType.MAGE && level > 60) {
+            throw new IllegalArgumentException(
+                    "MAGE tidak boleh memiliki level di atas 60!"
             );
         }
 
@@ -96,14 +113,14 @@ public class Character {
     public void setMana(int mana) {
         if (mana < 0) {
             throw new IllegalArgumentException(
-                "Mana tidak boleh negatif!"
+                    "Mana tidak boleh negatif!"
             );
         }
 
         this.mana = mana;
     }
 
-    // Mengecek apakah karakter masih hidup
+    // Memeriksa apakah karakter masih hidup
     public boolean isAlive() {
         return hitPoints > 0;
     }
@@ -111,30 +128,23 @@ public class Character {
     // Membandingkan karakter berdasarkan nama
     @Override
     public boolean equals(Object obj) {
-
         if (this == obj) {
             return true;
         }
 
-        if (obj == null || getClass() != obj.getClass()) {
+        if (!(obj instanceof Character)) {
             return false;
         }
 
         Character other = (Character) obj;
 
-        if (name == null) {
-            return other.name == null;
-        }
-
         return name.equalsIgnoreCase(other.name);
     }
 
-    // Menghasilkan hash code berdasarkan nama
+    // Menghasilkan hash berdasarkan nama
     @Override
     public int hashCode() {
-        return name == null
-                ? 0
-                : name.toLowerCase(Locale.ROOT).hashCode();
+        return name.toLowerCase(Locale.ROOT).hashCode();
     }
 
     // Menampilkan informasi karakter

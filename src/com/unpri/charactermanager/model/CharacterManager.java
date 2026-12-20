@@ -10,6 +10,9 @@ public class CharacterManager {
     // Menghitung total karakter yang pernah dibuat
     private static int totalCharacterCreated = 0;
 
+    // Batas maksimal karakter
+    private static final int MAX_CHARACTERS = 20;
+
     // 1. Menambahkan karakter
     public void addCharacter(Character character) {
 
@@ -18,9 +21,18 @@ public class CharacterManager {
             return;
         }
 
+        // Memeriksa batas maksimal karakter
+        if (characters.size() >= MAX_CHARACTERS) {
+            System.out.println(
+                    "Jumlah karakter sudah mencapai batas maksimal 20!"
+            );
+            return;
+        }
+
+        // Memeriksa nama duplikat
         if (isNameTaken(character.getName())) {
             System.out.println(
-                "Karakter duplikat ditolak: " + character.getName()
+                    "Karakter duplikat ditolak: " + character.getName()
             );
             return;
         }
@@ -29,7 +41,7 @@ public class CharacterManager {
         totalCharacterCreated++;
 
         System.out.println(
-            "Karakter berhasil ditambahkan: " + character.getName()
+                "Karakter berhasil ditambahkan: " + character.getName()
         );
     }
 
@@ -41,7 +53,6 @@ public class CharacterManager {
         }
 
         for (Character character : characters) {
-
             if (character.getName().equalsIgnoreCase(name.trim())) {
                 return true;
             }
@@ -58,7 +69,6 @@ public class CharacterManager {
         }
 
         for (Character character : characters) {
-
             if (character.getName().equalsIgnoreCase(name.trim())) {
                 return character;
             }
@@ -76,14 +86,14 @@ public class CharacterManager {
             characters.remove(character);
 
             System.out.println(
-                "Karakter berhasil dihapus: " + name
+                    "Karakter berhasil dihapus: " + name
             );
 
             return true;
         }
 
         System.out.println(
-            "Karakter tidak ditemukan: " + name
+                "Karakter tidak ditemukan: " + name
         );
 
         return false;
@@ -125,7 +135,6 @@ public class CharacterManager {
         }
 
         for (Character character : characters) {
-
             if (character.getType() == type) {
                 result.add(character);
             }
@@ -144,7 +153,6 @@ public class CharacterManager {
         Character strongest = characters.get(0);
 
         for (Character character : characters) {
-
             if (character.getAttack() > strongest.getAttack()) {
                 strongest = character;
             }
