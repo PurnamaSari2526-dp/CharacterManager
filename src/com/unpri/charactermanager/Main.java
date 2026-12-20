@@ -14,6 +14,10 @@ public class Main {
 
             CharacterManager manager = new CharacterManager();
 
+            // Ubah menjadi 3 untuk screenshot sebelum
+            // Ubah menjadi 5 untuk screenshot sesudah
+            int jumlahKarakter = 5;
+
             manager.addCharacter(
                 new Character("Arjun", CharacterType.WARRIOR, 3, 20)
             );
@@ -26,16 +30,19 @@ public class Main {
                 new Character("Athena", CharacterType.ARCHER, 4, 50)
             );
 
-            manager.addCharacter(
-                new Character("Gandalf", CharacterType.MAGE, 7, 150)
-            );
+            if (jumlahKarakter >= 4) {
+                manager.addCharacter(
+                    new Character("Gandalf", CharacterType.MAGE, 7, 150)
+                );
+            }
 
-            manager.addCharacter(
-                new Character("Bima", CharacterType.WARRIOR, 8, 40)
-            );
+            if (jumlahKarakter >= 5) {
+                manager.addCharacter(
+                    new Character("Bima", CharacterType.WARRIOR, 8, 40)
+                );
+            }
 
             new MainWindow(manager);
-
         });
     }
 }
